@@ -6,7 +6,7 @@
   <title>📦 Lista de Precios – Mayorista Emanuel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="precios.css" />
   <link rel="stylesheet" href="tabla.css" />
   <link rel="stylesheet" href="stats.css" />
@@ -165,21 +165,22 @@
 
       <div class="inf-body">
 
-        <!-- Panel 1: Tabla histórica -->
+        <!-- Panel 1: Resumen + detalle histórico -->
         <div class="inf-panel active" id="panel-tabla">
-          <div class="inf-chart-wrap">
-            <canvas id="chartInflacion"></canvas>
-          </div>
-          <table class="inf-tabla">
-            <thead>
-              <tr>
-                <th>Mes</th>
-                <th>IPC mensual</th>
-                <th>Acumulado desde Ene-24</th>
-              </tr>
-            </thead>
-            <tbody id="infTablaBody"></tbody>
-          </table>
+          <div id="infResumen"></div>
+          <details class="infd-detalle">
+            <summary>Ver detalle mes a mes</summary>
+            <table class="inf-tabla">
+              <thead>
+                <tr>
+                  <th>Mes</th>
+                  <th>IPC mensual</th>
+                  <th>Acumulado del año</th>
+                </tr>
+              </thead>
+              <tbody id="infTablaBody"></tbody>
+            </table>
+          </details>
         </div>
 
         <!-- Panel 2: Calculadora acumulada -->
