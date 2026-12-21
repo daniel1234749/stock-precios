@@ -36,6 +36,18 @@
     document.body.style.overflow = "";
   }
 
+  // El panel avisa de cuándo son sus datos (solo se acepta si viene del panel)
+  const PANEL_ORIGEN = new URL(PANEL_URL).origin;
+  const actualizado = document.getElementById("repoActualizado");
+  window.addEventListener("message", (e) => {
+    if (e.origin !== PANEL_ORIGEN || !e.data || e.data.tipo !== "panel-actualizado" || !actualizado) return;
+    const stock = new Date(e.data.stock);
+    const fecha = isNaN(stock) ? "" : stock.toLocaleString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit" });
+    const hasta = /^\d{4}-\d{2}-\d{2}$/.test(e.data.ventasHasta || "") ? e.data.ventasHasta.split("-").reverse().join("/") : "";
+    actualizado.textContent = [fecha && `Última actualización: ${fecha}`, hasta && `Ventas hasta el ${hasta}`].filter(Boolean).join(" · ");
+  });
+
   iframe.addEventListener("load", () => {
     loading.style.display = "none";
   });

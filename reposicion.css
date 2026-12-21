@@ -1,6 +1,6 @@
 /* ============================================================
    MAYORISTA EMANUEL — reposicion.css
-   Modal que incrusta el Panel de Reposición (GitHub Pages)
+   Modal que incrusta el panel de Faltantes
    ============================================================ */
 
 .repo-content {
@@ -38,6 +38,13 @@
   color: var(--text-muted);
   margin-top: 2px;
 }
+
+/* Fecha de la última actualización del panel, a la derecha del título */
+.repo-actualizado {
+  margin: 0 16px 0 auto;
+  text-align: right;
+}
+.repo-actualizado:empty { display: none; }
 
 .repo-body {
   position: relative;
@@ -84,4 +91,6 @@
 
 @media (max-width: 768px) {
   .repo-content { width: 100%; height: 100vh; border-radius: 0; }
+  .repo-header { flex-wrap: wrap; gap: 6px; }
+  .repo-actualizado { order: 3; flex-basis: 100%; margin: 0; text-align: left; }
 }
