@@ -59,7 +59,7 @@
           <span>📈</span> Inflación
         </button>
         <button id="btnReposicion" class="btn btn-ghost">
-          <span>🚚</span> Reposición CD
+          <span>🚚</span> Faltantes
         </button>
         <button id="btnMostrar" class="btn btn-secondary">
           <span>🛒</span> Ver seleccionados
@@ -220,19 +220,19 @@
     </div>
   </div>
 
-  <!-- ====== MODAL REPOSICIÓN (Centro de Distribución) ====== -->
+  <!-- ====== MODAL FALTANTES (panel de sucursales, con clave) ====== -->
   <div id="modalReposicion" class="modal">
     <div class="repo-content">
       <div class="repo-header">
         <div>
-          <h2>🚚 Panel de Reposición</h2>
-          <p class="repo-header-sub">Stock centro de distribución vs. sucursales</p>
+          <h2>🚚 Faltantes y centro de distribución</h2>
+          <p class="repo-header-sub">Stock de las sucursales y del CD: qué falta, dónde hay y qué comprar</p>
         </div>
         <button class="modal-close" id="btnCerrarReposicion">✕</button>
       </div>
       <div class="repo-body">
         <div class="repo-loading" id="repoLoading">Cargando panel…</div>
-        <iframe id="iframeReposicion" title="Panel de Reposición" loading="lazy"></iframe>
+        <iframe id="iframeReposicion" title="Faltantes y centro de distribución" referrerpolicy="no-referrer"></iframe>
       </div>
     </div>
   </div>
